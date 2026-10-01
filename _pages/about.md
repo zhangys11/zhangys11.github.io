@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-2003-2008年就读于浙江大学，获工学学士学位。2008-2015年就读于浙江大学，获工学博士学位。从事数据科学、决策支持、人工智能的理论和应用研究，发表论文40余篇。近五年以第一作者或通讯作者发表JCR一区论文14篇（含中科院1区top论文5篇）。主持国家自然科学基金2项、国家重点研发计划子课题1项，参与制定国家标准、团体标准7项。主讲课程：数据科学基础、数据统计与可视化、大数据基础等。
+2003-2008年就读于浙江大学，获工学学士学位。2008-2015年就读于浙江大学，获工学博士学位。从事数据科学、决策支持、人工智能的理论和应用研究，发表论文40余篇。近五年以第一作者或通讯作者发表JCR一区论文15篇（含中科院1区top论文5篇）。主持国家自然科学基金2项、国家重点研发计划子课题1项，参与制定国家标准、团体标准7项。主讲课程：数据科学基础、数据统计与可视化、大数据基础等。
 
 2006.06-2006.07: 华盛顿大学 / Washington University (Seattle, WA), ZJU-WA Outreach Program.   
 2019.02-2020.02: 伊利诺伊香槟分校 / University of Illinois Urbana-Champaign (Champaign, IL), CSC访问学者 / Visitiing Scholar
@@ -32,22 +32,23 @@ redirect_from:
 [4]Adaptive compressed sensing of Raman spectroscopic profiling data for discriminative tasks [J]. Talanta, SCI, IF 6.556. JCR Q1, 2020, doi: 10.1016/j.talanta.2019.120681, 中科院1区top, 第一作者  
 [5]Fruit freshness detection based on multi-task convolutional neural network[J]. Current Research in Food Science, 2024, SCI, IF 7, JCR Q1, 中科院 1区top, doi: 10.1016/j.crfs.2024.100733, 第一作者  
 [6]Machine learning-assisted MALDI-TOF MS toward rapid classification of milk products[J]. Journal of Dairy Science, SCI, JCR Q1, 中科院 1区top, 2024, doi:10.3168/jds.2024-24886, 通讯  
-[7]Unified classifiability analysis framework based on meta-learner and its application in spectroscopic profiling data [J]. Applied Intelligence, SCI, IF 5.019. JCR Q1, 2021, doi: 10.1007/s10489-021-02810-8, 第一作者  
-[8]Spectroscopic Profiling-based Geographic Herb Identification by Neural Network with Random Weights [J]. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, SCI, IF 4.831. JCR Q1, 2022, doi: 10.1016/j.saa.2022.121348, 第一作者  
-[9]Studying yogurt fermentation dynamics using multi-task feature selection [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4.6, 中科院2区top, doi: 10.1016/jfca.2025.108160, 第一作者  
-[10]Variational Auto-Encoder based Deep Compressed Sensing on Raman Spectroscopy [J]. Smart Agricultural Technology. IF 6.3, JCR Q1, 中科院2区, 2025, doi: 10.1016/j.atech.2025.101387, 第一作者  
-[11]Rapid Raman Spectroscopy Analysis Assisted with Machine Learning: A Case Study on Radix Bupleuri[J], Journal of the Science of Food and Agriculture, SCI, JCR Q1, 中科院2区, 2025, 通讯  
-[12]Cheese brand identification with Raman spectroscopy and sparse group LASSO [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4, JCR Q2, 中科院2区top, doi: 10.1016/j.jfca.2025.107371, 第一作者  
-[13]Quantification of cow milk in adulterated goat milk using Raman spectroscopy and machine learning[J]. Microchemical Journal, 2025, SCI, IF 5, JCR Q1, 中科院2区, doi: 10.1016/j.microc.2025.114319, 第一作者   
-[14]Mobilizing Clinical Decision Support to Facilitate Knowledge Translation: A Case Study in China[J]. Computers in Biology and Medicine, 2015, SCI, IF 7.7, JCR Q1, doi: 10.1016/j.compbiomed.2015.02.013, 中科院2区top，第一作者  
-[15]On the latent distribution of logistic regression — An empirical study on spectroscopic profiling datasets. Machine Learning with Applications [J]. 2025, 22, SCI, IF 4.9, JCR Q1, doi: 10.1016/j.mlwa.2025.100712, 第一作者   
-[16]Building an Information Infrastructure of Spectroscopic Profiling Data for Food-Drug Quality and Safety Management [J]. Enterprise Information Systems, SCI, IF 4.407, JCR Q2, 2019, doi: 10.1080/17517575.2019.1684567, 第一作者  
-[17]Morphological Rule-Constrained Object Detection of Key Structures in Infant Fundus Image [J]. IEEE/ACM Transactions on Computational Biology and Bioinformatics, SCI, IF 3.702, JCR Q2, 2023, doi: 10.1109/TCBB.2023.3234100, 第一作者  
-[18] Secured telemetry based on time-variant sensing matrix – An empirical study of spectroscopic profiling[J]. Smart Agricultural Technology. IF 6.3, JCR Q1，中科院2区，2023,10(5), DOI: 10.1016/j.atech.2023.100268, 第一作者  
-[19] 基于双层建模的知识表达方法在医学知识库构建中的应用[J].中国生物医学工程学报, 2017，36(5):573-579，DOI: 10.3969/j.issn.0258-8021.2017.05.009，国家一级学会期刊, 第一作者  
-[20]一种面向诊疗协议的知识表达及转化方法[J].中国生物医学工程学报，2014,33(2):139-147, 国家一级学会期刊，第一作者  
-[21]基于工作流管理技术的医学知识库集成与协同应用[J],中华医院管理杂志，2016，32（11）:833-836，DOI: 10.3760/cma.j.issn.1000-6672.2016.11.013, 国家一级学会期刊，第一作者  
-[22]基于注意力机制的水果新鲜度检测可解释模型[J]. 中国食品学报, 2024, DOI:10.16429/j.1009-7848.2024.10.003，国家一级学会期刊，第一作者  
+[7]TabNet versus Chemometrics in NIR and Raman Spectroscopy: Robustness and Interpretability [J]. Chemometrics and Intelligent Laboratory Systems, SCI, JCR Q1, 中科院2区, 2026, doi: 10.1016/j.chemolab.2026.105912, 第一作者，通讯  
+[8]Unified classifiability analysis framework based on meta-learner and its application in spectroscopic profiling data [J]. Applied Intelligence, SCI, IF 5.019. JCR Q1, 2021, doi: 10.1007/s10489-021-02810-8, 第一作者  
+[9]Spectroscopic Profiling-based Geographic Herb Identification by Neural Network with Random Weights [J]. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, SCI, IF 4.831. JCR Q1, 2022, doi: 10.1016/j.saa.2022.121348, 第一作者  
+[10]Studying yogurt fermentation dynamics using multi-task feature selection [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4.6, 中科院2区top, doi: 10.1016/jfca.2025.108160, 第一作者  
+[11]Variational Auto-Encoder based Deep Compressed Sensing on Raman Spectroscopy [J]. Smart Agricultural Technology. IF 6.3, JCR Q1, 中科院2区, 2025, doi: 10.1016/j.atech.2025.101387, 第一作者  
+[12]Rapid Raman Spectroscopy Analysis Assisted with Machine Learning: A Case Study on Radix Bupleuri[J], Journal of the Science of Food and Agriculture, SCI, JCR Q1, 中科院2区, 2025, 通讯  
+[13]Cheese brand identification with Raman spectroscopy and sparse group LASSO [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4, JCR Q2, 中科院2区top, doi: 10.1016/j.jfca.2025.107371, 第一作者  
+[14]Quantification of cow milk in adulterated goat milk using Raman spectroscopy and machine learning[J]. Microchemical Journal, 2025, SCI, IF 5, JCR Q1, 中科院2区, doi: 10.1016/j.microc.2025.114319, 第一作者   
+[15]Mobilizing Clinical Decision Support to Facilitate Knowledge Translation: A Case Study in China[J]. Computers in Biology and Medicine, 2015, SCI, IF 7.7, JCR Q1, doi: 10.1016/j.compbiomed.2015.02.013, 中科院2区top，第一作者  
+[16]On the latent distribution of logistic regression — An empirical study on spectroscopic profiling datasets. Machine Learning with Applications [J]. 2025, 22, SCI, IF 4.9, JCR Q1, doi: 10.1016/j.mlwa.2025.100712, 第一作者   
+[17]Building an Information Infrastructure of Spectroscopic Profiling Data for Food-Drug Quality and Safety Management [J]. Enterprise Information Systems, SCI, IF 4.407, JCR Q2, 2019, doi: 10.1080/17517575.2019.1684567, 第一作者  
+[18]Morphological Rule-Constrained Object Detection of Key Structures in Infant Fundus Image [J]. IEEE/ACM Transactions on Computational Biology and Bioinformatics, SCI, IF 3.702, JCR Q2, 2023, doi: 10.1109/TCBB.2023.3234100, 第一作者  
+[19] Secured telemetry based on time-variant sensing matrix – An empirical study of spectroscopic profiling[J]. Smart Agricultural Technology. IF 6.3, JCR Q1，中科院2区，2023,10(5), DOI: 10.1016/j.atech.2023.100268, 第一作者  
+[20] 基于双层建模的知识表达方法在医学知识库构建中的应用[J].中国生物医学工程学报, 2017，36(5):573-579，DOI: 10.3969/j.issn.0258-8021.2017.05.009，国家一级学会期刊, 第一作者  
+[21]一种面向诊疗协议的知识表达及转化方法[J].中国生物医学工程学报，2014,33(2):139-147, 国家一级学会期刊，第一作者  
+[22]基于工作流管理技术的医学知识库集成与协同应用[J],中华医院管理杂志，2016，32（11）:833-836，DOI: 10.3760/cma.j.issn.1000-6672.2016.11.013, 国家一级学会期刊，第一作者  
+[23]基于注意力机制的水果新鲜度检测可解释模型[J]. 中国食品学报, 2024, DOI:10.16429/j.1009-7848.2024.10.003，国家一级学会期刊，第一作者  
 
 
 学科建设及教学 Teachings
