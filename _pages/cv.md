@@ -30,37 +30,37 @@ Work experience
 Publications
 ======
 
-[1] RIOT: a Riemannian–optimal transport ensemble for robust supply chain delay prediction [J]. Expert Systems with Applications, SCI, IF 7.5, JCR Q1, 中科院1区top, 2026, 333: 134295, doi: 10.1016/j.eswa.2026.134295, First Author
+[1] RIOT: a Riemannian–optimal transport ensemble for robust supply chain delay prediction [J]. Expert Systems with Applications, SCI, IF 7.5, JCR Q1, CAS Tier 1 Top, 2026, 333: 134295, doi: 10.1016/j.eswa.2026.134295, First Author
 
-[2] Federated logistics delay prediction via a multi-dimensional fusion client selection strategy [J]. Computers & Industrial Engineering, SCI, IF 7.3, JCR Q1, 中科院2区top, 2026, 221: 112338, doi: 10.1016/j.cie.2026.112338, Correspondence
+[2] Federated logistics delay prediction via a multi-dimensional fusion client selection strategy [J]. Computers & Industrial Engineering, SCI, IF 7.3, JCR Q1, CAS Tier 2 Top, 2026, 221: 112338, doi: 10.1016/j.cie.2026.112338, Correspondence
 
-[3] Matrix Factorization Based Dimensionality Reduction Algorithms - A Comparative Study on Spectroscopic Profiling Data [J]. Analytical Chemistry, SCI, IF 8.008. JCR Q1, 2022, doi: 10.1021/acs.analchem.2c01922, First Author
+[3] Matrix Factorization Based Dimensionality Reduction Algorithms - A Comparative Study on Spectroscopic Profiling Data [J]. Analytical Chemistry, SCI, IF 8.008. JCR Q1, CAS Tier 1 Top, 2022, doi: 10.1021/acs.analchem.2c01922, First Author
 
-[4] Adaptive compressed sensing of Raman spectroscopic profiling data for discriminative tasks [J]. Talanta, SCI, IF 6.556. JCR Q1, 2020, doi: 10.1016/j.talanta.2019.120681, First Author
+[4] Adaptive compressed sensing of Raman spectroscopic profiling data for discriminative tasks [J]. Talanta, SCI, IF 6.556. JCR Q1, CAS Tier 1 Top, 2020, doi: 10.1016/j.talanta.2019.120681, First Author
 
-[5] Fruit freshness detection based on multi-task convolutional neural network[J]. Current Research in Food Science, SCI, IF 7, JCR Q1, 2024, doi: 10.1016/j.crfs.2024.100733, First Author
+[5] Fruit freshness detection based on multi-task convolutional neural network[J]. Current Research in Food Science, SCI, IF 7, JCR Q1, CAS Tier 1 Top, 2024, doi: 10.1016/j.crfs.2024.100733, First Author
 
-[6] Machine learning-assisted MALDI-TOF MS toward rapid classification of milk products[J]. Journal of Dairy Science, SCI, JCR Q1, 2024, doi:10.3168/jds.2024-24886, Correpondence
+[6] Machine learning-assisted MALDI-TOF MS toward rapid classification of milk products[J]. Journal of Dairy Science, SCI, JCR Q1, CAS Tier 1 Top, 2024, doi:10.3168/jds.2024-24886, Correpondence
 
-[7] TabNet versus Chemometrics in NIR and Raman Spectroscopy: Robustness and Interpretability [J]. Chemometrics and Intelligent Laboratory Systems, SCI, JCR Q1, 中科院2区, 2026, doi: 10.1016/j.chemolab.2026.105912, First Author, Correspondence
+[7] TabNet versus Chemometrics in NIR and Raman Spectroscopy: Robustness and Interpretability [J]. Chemometrics and Intelligent Laboratory Systems, SCI, JCR Q1, CAS Tier 2, 2026, doi: 10.1016/j.chemolab.2026.105912, First Author, Correspondence
 
-[8] Mobilizing Clinical Decision Support to Facilitate Knowledge Translation: A Case Study in China[J]. Computers in Biology and Medicine, SCI, IF 7.7, JCR Q1, 2015, doi: 10.1016/j.compbiomed.2015.02.013, First Author
+[8] Mobilizing Clinical Decision Support to Facilitate Knowledge Translation: A Case Study in China[J]. Computers in Biology and Medicine, SCI, IF 7.7, JCR Q1, CAS Tier 2 Top, 2015, doi: 10.1016/j.compbiomed.2015.02.013, First Author
 
-[9] Cheese brand identification with Raman spectroscopy and sparse group LASSO [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4.6, JCR Q2, doi: 10.1016/j.jfca.2025.107371, First Author
+[9] Cheese brand identification with Raman spectroscopy and sparse group LASSO [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4.6, JCR Q2, CAS Tier 2 Top, doi: 10.1016/j.jfca.2025.107371, First Author
 
 [10] A unified classifiability analysis framework based on meta-learner and its application in spectroscopic profiling data [J]. Applied Intelligence, SCI, IF 5.019. JCR Q1, 2021, doi: 10.1007/s10489-021-02810-8, First Author
 
 [11] Spectroscopic Profiling-based Geographic Herb Identification by Neural Network with Random Weights [J]. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, SCI, IF 4.831. JCR Q1, 2022, doi: 10.1016/j.saa.2022.121348, First Author
 
-[12] Studying yogurt fermentation dynamics using multi-task feature selection [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4.6, JCR Q2, doi: 10.1016/jfca.2025.108160, First Author
+[12] Studying yogurt fermentation dynamics using multi-task feature selection [J], Journal of Food Composition and Analysis, 2025, SCI, IF 4.6, JCR Q2, CAS Tier 2 Top, doi: 10.1016/jfca.2025.108160, First Author
 
-[13] Variational Auto-Encoder based Deep Compressed Sensing on Raman Spectroscopy [J]. Smart Agricultural Technology. IF 6.3, JCR Q1 2025, doi: 10.1016/j.atech.2025.101387, First Author
+[13] Variational Auto-Encoder based Deep Compressed Sensing on Raman Spectroscopy [J]. Smart Agricultural Technology. IF 6.3, JCR Q1, CAS Tier 2, 2025, doi: 10.1016/j.atech.2025.101387, First Author
 
-[14] Rapid Raman Spectroscopy Analysis Assisted with Machine Learning: A Case Study on Radix Bupleuri[J], Journal of the Science of Food and Agriculture, SCI, JCR Q1, 2025, 105(4), doi:10.1002/jsfa.14012, Correpondence
+[14] Rapid Raman Spectroscopy Analysis Assisted with Machine Learning: A Case Study on Radix Bupleuri[J], Journal of the Science of Food and Agriculture, SCI, JCR Q1, CAS Tier 2, 2025, 105(4), doi:10.1002/jsfa.14012, Correpondence
 
-[15] Quantification of cow milk in adulterated goat milk using Raman spectroscopy and machine learning[J]. Microchemical Journal, 2025, SCI, IF 5, JCR Q1, doi: 10.1016/j.microc.2025.114319, First Author
+[15] Quantification of cow milk in adulterated goat milk using Raman spectroscopy and machine learning[J]. Microchemical Journal, 2025, SCI, IF 5, JCR Q1, CAS Tier 2, doi: 10.1016/j.microc.2025.114319, First Author
 
-[16] Secured telemetry based on time-variant sensing matrix – An empirical study of spectroscopic profiling[J]. Smart Agricultural Technology. IF 6.3, JCR Q1, 2023,10(5), DOI: 10.1016/j.atech.2023.100268, First Author
+[16] Secured telemetry based on time-variant sensing matrix – An empirical study of spectroscopic profiling[J]. Smart Agricultural Technology. IF 6.3, JCR Q1, CAS Tier 2, 2023,10(5), DOI: 10.1016/j.atech.2023.100268, First Author
 
 [17] On the latent distribution of logistic regression — An empirical study on spectroscopic profiling datasets. Machine Learning with Applications [J]. 2025, 22, SCI, IF 4.9, JCR Q1, doi: 10.1016/j.mlwa.2025.100712, First Author
 
@@ -70,7 +70,7 @@ Publications
 
 [20] Peach variety detection using VIS-NIR spectroscopy and deep learning[J]. Computers and Electronics in Agriculture, SCI, IF 8.3, JCR Q1, 2020, DOI: 10.1016/j.compag.2020.105553. co-author
 
-[21] Enhanced data preprocessing with novel window function in Raman spectroscopy: Leveraging feature selection and machine learning for raspberry origin identification[J]. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, 中科院2区, SCI, IF 4.3. JCR Q1, 2024, doi: 10.1016/j.saa.2024.124913. co-author
+[21] Enhanced data preprocessing with novel window function in Raman spectroscopy: Leveraging feature selection and machine learning for raspberry origin identification[J]. Spectrochimica Acta Part A: Molecular and Biomolecular Spectroscopy, CAS Tier 2, SCI, IF 4.3. JCR Q1, 2024, doi: 10.1016/j.saa.2024.124913. co-author
 
 [22] Comparative Analysis Reveals Novel Changes in Plasma Metabolites and Metabolomic Networks of Infants With Retinopathy of Prematurity [J]. IOVS, SCI, IF 4.925, JCR Q1, 2022, 63(28), doi: 110.1167/iovs.63.1.28. co-author
 
