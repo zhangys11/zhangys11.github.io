@@ -38,7 +38,7 @@ sitemap: false
   .viewer.on { display:flex; }
   .viewer img { max-width:calc(100vw - 180px); max-height:calc(100vh - 120px); width:auto; height:auto;
     border-radius:6px; box-shadow:0 20px 60px rgb(0 0 0 / 45%); background:#fff;
-    opacity:.35; transition:opacity .18s ease; }
+    }
   .vbtn { position:absolute; border:1px solid rgb(255 255 255 / 22%); background:rgb(255 255 255 / 8%); color:#fff;
     width:54px; height:54px; border-radius:50%; font-size:24px; line-height:1; cursor:pointer; display:grid; place-items:center;
     transition:background .15s ease, transform .15s ease; }
@@ -54,6 +54,9 @@ sitemap: false
   .vbar button { border:1px solid rgb(255 255 255 / 22%); background:rgb(255 255 255 / 8%); color:#fff;
     height:34px; padding:0 12px; border-radius:8px; font-size:12.5px; cursor:pointer; }
   .vbar button:hover { background:rgb(255 255 255 / 20%); }
+  .spinner { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    color:rgb(255 255 255 / 70%); font-size:13px; letter-spacing:.06em; padding:10px 16px;
+    border:1px solid rgb(255 255 255 / 18%); border-radius:8px; background:rgb(0 0 0 / 35%); pointer-events:none; }
   .vfoot { position:absolute; bottom:16px; left:0; right:0; text-align:center; color:rgb(255 255 255 / 55%); font-size:12px; }
   @media (max-width:520px) {
     .grid { grid-template-columns:1fr; }
@@ -131,6 +134,7 @@ sitemap: false
   </div>
   <button class="vbtn vprev" id="prev" aria-label="上一页">‹</button>
   <img id="vimg" alt="">
+  <div class="spinner" id="spin" hidden>载入中…</div>
   <button class="vbtn vnext" id="next" aria-label="下一页">›</button>
   <div class="vfoot" id="vfoot"></div>
 </div>
@@ -142,6 +146,7 @@ sitemap: false
   var vimg = document.getElementById('vimg');
   var count = document.getElementById('count');
   var vfoot = document.getElementById('vfoot');
+  var spin = document.getElementById('spin');
   var prev = document.getElementById('prev');
   var next = document.getElementById('next');
   var cur = 1;
@@ -156,7 +161,7 @@ sitemap: false
 
   function show(n) {
     cur = Math.min(TOTAL, Math.max(1, n));
-    vimg.style.opacity = '.35';
+    spin.hidden = false;
     vimg.src = src(cur);
     vimg.alt = cap(cur);
     count.textContent = cur + ' / ' + TOTAL;
@@ -179,10 +184,9 @@ sitemap: false
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }
 
-  vimg.addEventListener('load', function () {
-    vimg.style.opacity = '1';
-    vfoot.textContent = cap(cur);
-  });
+  function loaded() { spin.hidden = true; vfoot.textContent = cap(cur); }
+  vimg.addEventListener('load', loaded);
+  vimg.addEventListener('error', function () { spin.textContent = '这一页加载失败，请重试'; });
 
   document.querySelectorAll('.thumb').forEach(function (b) {
     b.addEventListener('click', function () { open(Number(b.dataset.n)); });
