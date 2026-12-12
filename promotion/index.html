@@ -11,34 +11,56 @@ sitemap: false
 <style>
   :root { --ink:#0f172a; --muted:#5f6c7b; --line:#e2e8f0; --teal:#0e7490; }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: #f8fafc; color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
+  body { margin:0; background:#f8fafc; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; }
+  body.locked { overflow:hidden; }
+  header { padding:46px 24px 26px; text-align:center; background:linear-gradient(160deg,#0b2540 0%,#0a2a33 100%); color:#fff; }
+  header h1 { margin:0 0 10px; font-size:clamp(22px,4vw,34px); letter-spacing:.02em; }
+  header .rule { width:54px; height:3px; margin:0 auto 16px; background:linear-gradient(90deg,#c9a227,#e6c15a); }
+  header p { margin:4px 0; font-size:clamp(13px,2.2vw,15px); color:rgb(255 255 255 / 82%); }
+  header .hint { margin-top:14px; font-size:12.5px; color:rgb(255 255 255 / 60%); }
+  main { max-width:1180px; margin:0 auto; padding:26px 20px 64px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:18px; }
+  .thumb { display:block; padding:0; border:1px solid var(--line); border-radius:10px; background:#fff; overflow:hidden;
+    box-shadow:0 1px 3px rgb(15 23 42 / 6%); cursor:zoom-in; text-align:left; font:inherit; color:inherit; }
+  .thumb:hover { border-color:#bae6fd; box-shadow:0 4px 14px rgb(15 23 42 / 10%); }
+  .thumb img { display:block; width:100%; height:auto; }
+  .thumb .cap { display:flex; justify-content:space-between; gap:12px; padding:8px 12px; font-size:12px;
+    color:var(--muted); border-top:1px solid var(--line); }
+  .thumb .cap b { color:var(--teal); }
+  .thumb .cap em { font-style:normal; text-align:right; }
+  footer { text-align:center; padding:26px 20px 48px; color:var(--muted); font-size:12.5px; }
+
+  /* ---- 全屏查看器 ---- */
+  .viewer { position:fixed; inset:0; z-index:50; display:none; background:#061218;
+    align-items:center; justify-content:center; }
+  .viewer.on { display:flex; }
+  .viewer img { max-width:calc(100vw - 180px); max-height:calc(100vh - 120px); width:auto; height:auto;
+    border-radius:6px; box-shadow:0 20px 60px rgb(0 0 0 / 45%); background:#fff; }
+  .vbtn { position:absolute; border:1px solid rgb(255 255 255 / 22%); background:rgb(255 255 255 / 8%); color:#fff;
+    width:54px; height:54px; border-radius:50%; font-size:24px; line-height:1; cursor:pointer; display:grid; place-items:center;
+    transition:background .15s ease, transform .15s ease; }
+  .vbtn:hover { background:rgb(255 255 255 / 20%); transform:scale(1.04); }
+  .vbtn[disabled] { opacity:.25; cursor:default; transform:none; }
+  .vprev { left:24px; top:50%; margin-top:-27px; }
+  .vnext { right:24px; top:50%; margin-top:-27px; }
+  .vbar { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between;
+    gap:12px; padding:14px 18px; color:#fff; font-size:13.5px; }
+  .vbar .title { font-weight:600; letter-spacing:.01em; }
+  .vbar .count { color:rgb(255 255 255 / 65%); font-variant-numeric:tabular-nums; }
+  .vbar .acts { display:flex; gap:8px; }
+  .vbar button { border:1px solid rgb(255 255 255 / 22%); background:rgb(255 255 255 / 8%); color:#fff;
+    height:34px; padding:0 12px; border-radius:8px; font-size:12.5px; cursor:pointer; }
+  .vbar button:hover { background:rgb(255 255 255 / 20%); }
+  .vfoot { position:absolute; bottom:16px; left:0; right:0; text-align:center; color:rgb(255 255 255 / 55%); font-size:12px; }
+  @media (max-width:520px) {
+    .grid { grid-template-columns:1fr; }
+    .viewer img { max-width:96vw; max-height:78vh; }
+    .vprev { left:8px; } .vnext { right:8px; }
+    .vbtn { width:44px; height:44px; font-size:20px; }
   }
-  header {
-    padding: 48px 24px 28px; text-align: center;
-    background: linear-gradient(160deg, #0b2540 0%, #0a2a33 100%); color: #fff;
-  }
-  header h1 { margin: 0 0 10px; font-size: clamp(22px, 4vw, 34px); letter-spacing: .02em; font-weight: 700; }
-  header .rule { width: 54px; height: 3px; margin: 0 auto 16px; background: linear-gradient(90deg,#c9a227,#e6c15a); }
-  header p { margin: 4px 0; font-size: clamp(13px, 2.2vw, 15px); color: rgba(255,255,255,.82); }
-  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; }
-  figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
-           box-shadow: 0 1px 3px rgba(15,23,42,.06); }
-  figure img { display: block; width: 100%; height: auto; }
-  figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; font-size: 12px; color: var(--muted);
-               border-top: 1px solid var(--line); }
-  figcaption b { color: var(--teal); font-weight: 600; }
-  footer { text-align: center; padding: 28px 20px 48px; color: var(--muted); font-size: 12.5px; }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } header { padding: 36px 18px 22px; } }
-  @media print {
-    body { background: #fff; }
-    header { background: #fff; color: #000; }
-    .grid { display: block; }
-    figure { break-inside: avoid; margin-bottom: 12px; border-color: #ddd; box-shadow: none; }
-  }
+  @media print { body { background:#fff; } header { background:#fff; color:#000; } }
 </style>
 </head>
 <body>
@@ -47,53 +69,162 @@ sitemap: false
   <div class="rule"></div>
   <p>张寅升 · Yinsheng Zhang</p>
   <p>浙江工商大学 管理科学与工程 · 申报教授（教学科研型）</p>
+  <p class="hint">点击任意一页进入全屏查看 · ← → ↑ ↓ 翻页 · Esc 退出 · F 全屏</p>
 </header>
 
 <main>
   <div class="grid">
-    <figure><img src="img/p01.jpg" width="640" height="360" alt="封面" loading="lazy"><figcaption><b>01</b><span>封面</span></figcaption></figure>
-    <figure><img src="img/p02.jpg" width="640" height="360" alt="基本情况" loading="lazy"><figcaption><b>02</b><span>01 基本情况</span></figcaption></figure>
-    <figure><img src="img/p03.jpg" width="640" height="360" alt="研究方向与代表性成果" loading="lazy"><figcaption><b>03</b><span>02 研究方向 × 代表性成果</span></figcaption></figure>
-    <figure><img src="img/p04.jpg" width="640" height="360" alt="数据方向" loading="lazy"><figcaption><b>04</b><span>① 数据 · 多源异构数据表征与集成</span></figcaption></figure>
-    <figure><img src="img/p05.jpg" width="640" height="360" alt="算法方向" loading="lazy"><figcaption><b>05</b><span>② 算法 · 质量监测与传感优化</span></figcaption></figure>
-    <figure><img src="img/p06.jpg" width="640" height="360" alt="决策方向" loading="lazy"><figcaption><b>06</b><span>③ 决策 · 供应链风险与协同优化</span></figcaption></figure>
-    <figure><img src="img/p07.jpg" width="640" height="360" alt="代表性论文" loading="lazy"><figcaption><b>07</b><span>03 代表性论文</span></figcaption></figure>
-    <figure><img src="img/p08.jpg" width="640" height="360" alt="代表性科研项目" loading="lazy"><figcaption><b>08</b><span>04 代表性科研项目</span></figcaption></figure>
-    <figure><img src="img/p09.jpg" width="640" height="360" alt="教学与学科建设" loading="lazy"><figcaption><b>09</b><span>05 教学与学科建设</span></figcaption></figure>
-    <figure><img src="img/p10.jpg" width="640" height="360" alt="未来工作计划" loading="lazy"><figcaption><b>10</b><span>06 未来工作计划</span></figcaption></figure>
-    <figure><img src="img/p11.jpg" width="640" height="360" alt="结束页" loading="lazy"><figcaption><b>11</b><span>Thank You</span></figcaption></figure>
-    <figure><img src="img/p12.jpg" width="640" height="360" alt="附录" loading="lazy"><figcaption><b>12</b><span>附 录 · 支撑材料</span></figcaption></figure>
-    <figure><img src="img/p13.jpg" width="640" height="360" alt="研究地图" loading="lazy"><figcaption><b>13</b><span>研究地图</span></figcaption></figure>
-    <figure><img src="img/p14.jpg" width="640" height="360" alt="A1" loading="lazy"><figcaption><b>14</b><span>A1 · 临床决策支持与医学影像</span></figcaption></figure>
-    <figure><img src="img/p15.jpg" width="640" height="360" alt="方向一" loading="lazy"><figcaption><b>15</b><span>方向一 · 临床决策支持与知识转化</span></figcaption></figure>
-    <figure><img src="img/p16.jpg" width="640" height="360" alt="规则编辑" loading="lazy"><figcaption><b>16</b><span>从知识到系统：规则可编辑</span></figcaption></figure>
-    <figure><img src="img/p17.jpg" width="640" height="360" alt="系统切面" loading="lazy"><figcaption><b>17</b><span>系统切面</span></figcaption></figure>
-    <figure><img src="img/p18.jpg" width="640" height="360" alt="863" loading="lazy"><figcaption><b>18</b><span>落地：山西白求恩医院</span></figcaption></figure>
-    <figure><img src="img/p19.jpg" width="640" height="360" alt="方向二" loading="lazy"><figcaption><b>19</b><span>方向二 · 医学影像深度学习</span></figcaption></figure>
-    <figure><img src="img/p20.jpg" width="640" height="360" alt="Study I" loading="lazy"><figcaption><b>20</b><span>Study I · ROP 自动筛查</span></figcaption></figure>
-    <figure><img src="img/p21.jpg" width="640" height="360" alt="Study II" loading="lazy"><figcaption><b>21</b><span>Study II · 形态学约束检测</span></figcaption></figure>
-    <figure><img src="img/p22.jpg" width="640" height="360" alt="A2" loading="lazy"><figcaption><b>22</b><span>A2 · 光谱 profiling × 机器学习</span></figcaption></figure>
-    <figure><img src="img/p23.jpg" width="640" height="360" alt="方向三" loading="lazy"><figcaption><b>23</b><span>方向三 · 一条交叉路线</span></figcaption></figure>
-    <figure><img src="img/p24.jpg" width="640" height="360" alt="四类任务" loading="lazy"><figcaption><b>24</b><span>光谱数据上的四类任务</span></figcaption></figure>
-    <figure><img src="img/p25.jpg" width="640" height="360" alt="压缩感知" loading="lazy"><figcaption><b>25</b><span>压缩感知</span></figcaption></figure>
-    <figure><img src="img/p26.jpg" width="640" height="360" alt="结构化特征选择" loading="lazy"><figcaption><b>26</b><span>结构化特征选择</span></figcaption></figure>
-    <figure><img src="img/p27.jpg" width="640" height="360" alt="多任务学习" loading="lazy"><figcaption><b>27</b><span>多任务学习</span></figcaption></figure>
-    <figure><img src="img/p28.jpg" width="640" height="360" alt="降维与工具化" loading="lazy"><figcaption><b>28</b><span>降维、可分类性与工具化</span></figcaption></figure>
-    <figure><img src="img/p29.jpg" width="640" height="360" alt="方向四" loading="lazy"><figcaption><b>29</b><span>方向四 · 供应链与物流智能决策</span></figcaption></figure>
-    <figure><img src="img/p30.jpg" width="640" height="360" alt="B" loading="lazy"><figcaption><b>30</b><span>B · 成果与荣誉</span></figcaption></figure>
-    <figure><img src="img/p31.jpg" width="640" height="360" alt="获奖" loading="lazy"><figcaption><b>31</b><span>获奖与荣誉</span></figcaption></figure>
-    <figure><img src="img/p32.jpg" width="640" height="360" alt="标准与专利" loading="lazy"><figcaption><b>32</b><span>标准、专利与知识产权</span></figcaption></figure>
-    <figure><img src="img/p33.jpg" width="640" height="360" alt="社会服务" loading="lazy"><figcaption><b>33</b><span>社会服务与成果转化</span></figcaption></figure>
-    <figure><img src="img/p34.jpg" width="640" height="360" alt="C" loading="lazy"><figcaption><b>34</b><span>C · 教学档案</span></figcaption></figure>
-    <figure><img src="img/p35.jpg" width="640" height="360" alt="教学工作量" loading="lazy"><figcaption><b>35</b><span>教学工作量 2021–2025</span></figcaption></figure>
-    <figure><img src="img/p36.jpg" width="640" height="360" alt="教学理念" loading="lazy"><figcaption><b>36</b><span>教学理念</span></figcaption></figure>
-    <figure><img src="img/p37.jpg" width="640" height="360" alt="D" loading="lazy"><figcaption><b>37</b><span>D · 平台与合作</span></figcaption></figure>
-    <figure><img src="img/p38.jpg" width="640" height="360" alt="平台规划" loading="lazy"><figcaption><b>38</b><span>平台规划：两条主线</span></figcaption></figure>
-    <figure><img src="img/p39.jpg" width="640" height="360" alt="spa" loading="lazy"><figcaption><b>39</b><span>spa（spa-ds）算法主库</span></figcaption></figure>
-    <figure><img src="img/p40.jpg" width="640" height="360" alt="合作" loading="lazy"><figcaption><b>40</b><span>合作与联系</span></figcaption></figure>
+      <button class="thumb" data-n="1" aria-label="第 1 页 封面"><img src="img/p01.jpg" width="854" height="480" loading="lazy" decoding="async" alt="封面"><span class="cap"><b>01</b><em>封面</em></span></button>
+      <button class="thumb" data-n="2" aria-label="第 2 页 01 基本情况"><img src="img/p02.jpg" width="854" height="480" loading="lazy" decoding="async" alt="01 基本情况"><span class="cap"><b>02</b><em>01 基本情况</em></span></button>
+      <button class="thumb" data-n="3" aria-label="第 3 页 02 研究方向 × 代表性成果"><img src="img/p03.jpg" width="854" height="480" loading="lazy" decoding="async" alt="02 研究方向 × 代表性成果"><span class="cap"><b>03</b><em>02 研究方向 × 代表性成果</em></span></button>
+      <button class="thumb" data-n="4" aria-label="第 4 页 ① 数据 · 多源异构数据表征与集成"><img src="img/p04.jpg" width="854" height="480" loading="lazy" decoding="async" alt="① 数据 · 多源异构数据表征与集成"><span class="cap"><b>04</b><em>① 数据 · 多源异构数据表征与集成</em></span></button>
+      <button class="thumb" data-n="5" aria-label="第 5 页 ② 算法 · 质量监测与传感优化"><img src="img/p05.jpg" width="854" height="480" loading="lazy" decoding="async" alt="② 算法 · 质量监测与传感优化"><span class="cap"><b>05</b><em>② 算法 · 质量监测与传感优化</em></span></button>
+      <button class="thumb" data-n="6" aria-label="第 6 页 ③ 决策 · 供应链风险与协同优化"><img src="img/p06.jpg" width="854" height="480" loading="lazy" decoding="async" alt="③ 决策 · 供应链风险与协同优化"><span class="cap"><b>06</b><em>③ 决策 · 供应链风险与协同优化</em></span></button>
+      <button class="thumb" data-n="7" aria-label="第 7 页 03 代表性论文"><img src="img/p07.jpg" width="854" height="480" loading="lazy" decoding="async" alt="03 代表性论文"><span class="cap"><b>07</b><em>03 代表性论文</em></span></button>
+      <button class="thumb" data-n="8" aria-label="第 8 页 04 代表性科研项目"><img src="img/p08.jpg" width="854" height="480" loading="lazy" decoding="async" alt="04 代表性科研项目"><span class="cap"><b>08</b><em>04 代表性科研项目</em></span></button>
+      <button class="thumb" data-n="9" aria-label="第 9 页 05 教学与学科建设"><img src="img/p09.jpg" width="854" height="480" loading="lazy" decoding="async" alt="05 教学与学科建设"><span class="cap"><b>09</b><em>05 教学与学科建设</em></span></button>
+      <button class="thumb" data-n="10" aria-label="第 10 页 06 未来工作计划"><img src="img/p10.jpg" width="854" height="480" loading="lazy" decoding="async" alt="06 未来工作计划"><span class="cap"><b>10</b><em>06 未来工作计划</em></span></button>
+      <button class="thumb" data-n="11" aria-label="第 11 页 Thank You"><img src="img/p11.jpg" width="854" height="480" loading="lazy" decoding="async" alt="Thank You"><span class="cap"><b>11</b><em>Thank You</em></span></button>
+      <button class="thumb" data-n="12" aria-label="第 12 页 附 录 · 支撑材料"><img src="img/p12.jpg" width="854" height="480" loading="lazy" decoding="async" alt="附 录 · 支撑材料"><span class="cap"><b>12</b><em>附 录 · 支撑材料</em></span></button>
+      <button class="thumb" data-n="13" aria-label="第 13 页 研究地图"><img src="img/p13.jpg" width="854" height="480" loading="lazy" decoding="async" alt="研究地图"><span class="cap"><b>13</b><em>研究地图</em></span></button>
+      <button class="thumb" data-n="14" aria-label="第 14 页 A1 · 临床决策支持与医学影像"><img src="img/p14.jpg" width="854" height="480" loading="lazy" decoding="async" alt="A1 · 临床决策支持与医学影像"><span class="cap"><b>14</b><em>A1 · 临床决策支持与医学影像</em></span></button>
+      <button class="thumb" data-n="15" aria-label="第 15 页 方向一 · 临床决策支持与知识转化"><img src="img/p15.jpg" width="854" height="480" loading="lazy" decoding="async" alt="方向一 · 临床决策支持与知识转化"><span class="cap"><b>15</b><em>方向一 · 临床决策支持与知识转化</em></span></button>
+      <button class="thumb" data-n="16" aria-label="第 16 页 从知识到系统：规则可编辑"><img src="img/p16.jpg" width="854" height="480" loading="lazy" decoding="async" alt="从知识到系统：规则可编辑"><span class="cap"><b>16</b><em>从知识到系统：规则可编辑</em></span></button>
+      <button class="thumb" data-n="17" aria-label="第 17 页 系统切面"><img src="img/p17.jpg" width="854" height="480" loading="lazy" decoding="async" alt="系统切面"><span class="cap"><b>17</b><em>系统切面</em></span></button>
+      <button class="thumb" data-n="18" aria-label="第 18 页 落地：山西白求恩医院"><img src="img/p18.jpg" width="854" height="480" loading="lazy" decoding="async" alt="落地：山西白求恩医院"><span class="cap"><b>18</b><em>落地：山西白求恩医院</em></span></button>
+      <button class="thumb" data-n="19" aria-label="第 19 页 方向二 · 医学影像深度学习"><img src="img/p19.jpg" width="854" height="480" loading="lazy" decoding="async" alt="方向二 · 医学影像深度学习"><span class="cap"><b>19</b><em>方向二 · 医学影像深度学习</em></span></button>
+      <button class="thumb" data-n="20" aria-label="第 20 页 Study I · ROP 自动筛查"><img src="img/p20.jpg" width="854" height="480" loading="lazy" decoding="async" alt="Study I · ROP 自动筛查"><span class="cap"><b>20</b><em>Study I · ROP 自动筛查</em></span></button>
+      <button class="thumb" data-n="21" aria-label="第 21 页 Study II · 形态学约束检测"><img src="img/p21.jpg" width="854" height="480" loading="lazy" decoding="async" alt="Study II · 形态学约束检测"><span class="cap"><b>21</b><em>Study II · 形态学约束检测</em></span></button>
+      <button class="thumb" data-n="22" aria-label="第 22 页 A2 · 光谱 profiling × 机器学习"><img src="img/p22.jpg" width="854" height="480" loading="lazy" decoding="async" alt="A2 · 光谱 profiling × 机器学习"><span class="cap"><b>22</b><em>A2 · 光谱 profiling × 机器学习</em></span></button>
+      <button class="thumb" data-n="23" aria-label="第 23 页 方向三 · 一条交叉路线"><img src="img/p23.jpg" width="854" height="480" loading="lazy" decoding="async" alt="方向三 · 一条交叉路线"><span class="cap"><b>23</b><em>方向三 · 一条交叉路线</em></span></button>
+      <button class="thumb" data-n="24" aria-label="第 24 页 光谱数据上的四类任务"><img src="img/p24.jpg" width="854" height="480" loading="lazy" decoding="async" alt="光谱数据上的四类任务"><span class="cap"><b>24</b><em>光谱数据上的四类任务</em></span></button>
+      <button class="thumb" data-n="25" aria-label="第 25 页 压缩感知"><img src="img/p25.jpg" width="854" height="480" loading="lazy" decoding="async" alt="压缩感知"><span class="cap"><b>25</b><em>压缩感知</em></span></button>
+      <button class="thumb" data-n="26" aria-label="第 26 页 结构化特征选择"><img src="img/p26.jpg" width="854" height="480" loading="lazy" decoding="async" alt="结构化特征选择"><span class="cap"><b>26</b><em>结构化特征选择</em></span></button>
+      <button class="thumb" data-n="27" aria-label="第 27 页 多任务学习"><img src="img/p27.jpg" width="854" height="480" loading="lazy" decoding="async" alt="多任务学习"><span class="cap"><b>27</b><em>多任务学习</em></span></button>
+      <button class="thumb" data-n="28" aria-label="第 28 页 降维、可分类性与工具化"><img src="img/p28.jpg" width="854" height="480" loading="lazy" decoding="async" alt="降维、可分类性与工具化"><span class="cap"><b>28</b><em>降维、可分类性与工具化</em></span></button>
+      <button class="thumb" data-n="29" aria-label="第 29 页 方向四 · 供应链与物流智能决策"><img src="img/p29.jpg" width="854" height="480" loading="lazy" decoding="async" alt="方向四 · 供应链与物流智能决策"><span class="cap"><b>29</b><em>方向四 · 供应链与物流智能决策</em></span></button>
+      <button class="thumb" data-n="30" aria-label="第 30 页 B · 成果与荣誉"><img src="img/p30.jpg" width="854" height="480" loading="lazy" decoding="async" alt="B · 成果与荣誉"><span class="cap"><b>30</b><em>B · 成果与荣誉</em></span></button>
+      <button class="thumb" data-n="31" aria-label="第 31 页 获奖与荣誉"><img src="img/p31.jpg" width="854" height="480" loading="lazy" decoding="async" alt="获奖与荣誉"><span class="cap"><b>31</b><em>获奖与荣誉</em></span></button>
+      <button class="thumb" data-n="32" aria-label="第 32 页 标准、专利与知识产权"><img src="img/p32.jpg" width="854" height="480" loading="lazy" decoding="async" alt="标准、专利与知识产权"><span class="cap"><b>32</b><em>标准、专利与知识产权</em></span></button>
+      <button class="thumb" data-n="33" aria-label="第 33 页 社会服务与成果转化"><img src="img/p33.jpg" width="854" height="480" loading="lazy" decoding="async" alt="社会服务与成果转化"><span class="cap"><b>33</b><em>社会服务与成果转化</em></span></button>
+      <button class="thumb" data-n="34" aria-label="第 34 页 C · 教学档案"><img src="img/p34.jpg" width="854" height="480" loading="lazy" decoding="async" alt="C · 教学档案"><span class="cap"><b>34</b><em>C · 教学档案</em></span></button>
+      <button class="thumb" data-n="35" aria-label="第 35 页 教学工作量 2021–2025"><img src="img/p35.jpg" width="854" height="480" loading="lazy" decoding="async" alt="教学工作量 2021–2025"><span class="cap"><b>35</b><em>教学工作量 2021–2025</em></span></button>
+      <button class="thumb" data-n="36" aria-label="第 36 页 教学理念"><img src="img/p36.jpg" width="854" height="480" loading="lazy" decoding="async" alt="教学理念"><span class="cap"><b>36</b><em>教学理念</em></span></button>
+      <button class="thumb" data-n="37" aria-label="第 37 页 D · 平台与合作"><img src="img/p37.jpg" width="854" height="480" loading="lazy" decoding="async" alt="D · 平台与合作"><span class="cap"><b>37</b><em>D · 平台与合作</em></span></button>
+      <button class="thumb" data-n="38" aria-label="第 38 页 平台规划：两条主线"><img src="img/p38.jpg" width="854" height="480" loading="lazy" decoding="async" alt="平台规划：两条主线"><span class="cap"><b>38</b><em>平台规划：两条主线</em></span></button>
+      <button class="thumb" data-n="39" aria-label="第 39 页 spa（spa-ds）算法主库"><img src="img/p39.jpg" width="854" height="480" loading="lazy" decoding="async" alt="spa（spa-ds）算法主库"><span class="cap"><b>39</b><em>spa（spa-ds）算法主库</em></span></button>
+      <button class="thumb" data-n="40" aria-label="第 40 页 合作与联系"><img src="img/p40.jpg" width="854" height="480" loading="lazy" decoding="async" alt="合作与联系"><span class="cap"><b>40</b><em>合作与联系</em></span></button>
   </div>
 </main>
 
-<footer>共 40 页 · 图片为 640×360 低分辨率预览，原始版本见 PDF / PPTX</footer>
+<footer>共 40 页 · 480p 预览（854×480）· 原始版本见 PDF / PPTX</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="幻灯片全屏查看">
+  <div class="vbar">
+    <span class="title">张寅升 · 职称评审述职报告</span>
+    <span class="count" id="count">1 / 40</span>
+    <span class="acts">
+      <button id="fs" title="全屏（F）">⛶ 全屏</button>
+      <button id="close" title="关闭（Esc）">✕ 关闭</button>
+    </span>
+  </div>
+  <button class="vbtn vprev" id="prev" aria-label="上一页">‹</button>
+  <img id="vimg" alt="">
+  <button class="vbtn vnext" id="next" aria-label="下一页">›</button>
+  <div class="vfoot" id="vfoot"></div>
+</div>
+
+<script>
+(function () {
+  var TOTAL = 40;
+  var viewer = document.getElementById('viewer');
+  var vimg = document.getElementById('vimg');
+  var count = document.getElementById('count');
+  var vfoot = document.getElementById('vfoot');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var cur = 1;
+
+  function src(n) { return 'img/p' + String(n).padStart(2, '0') + '.jpg'; }
+  function cap(n) { var b = document.querySelector('.thumb[data-n="' + n + '"] .cap em'); return b ? b.textContent : ''; }
+
+  function prefetch(n) {
+    if (n < 1 || n > TOTAL) return;
+    var i = new Image(); i.src = src(n);
+  }
+
+  function show(n) {
+    cur = Math.min(TOTAL, Math.max(1, n));
+    vimg.src = src(cur);
+    vimg.alt = cap(cur);
+    count.textContent = cur + ' / ' + TOTAL;
+    vfoot.textContent = cap(cur);
+    prev.disabled = cur === 1;
+    next.disabled = cur === TOTAL;
+    prefetch(cur + 1); prefetch(cur - 1);
+    try { history.replaceState(null, '', '#p' + cur); } catch (e) {}
+  }
+
+  function open(n) {
+    viewer.classList.add('on');
+    document.body.classList.add('locked');
+    show(n);
+  }
+
+  function close() {
+    viewer.classList.remove('on');
+    document.body.classList.remove('locked');
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+
+  document.querySelectorAll('.thumb').forEach(function (b) {
+    b.addEventListener('click', function () { open(Number(b.dataset.n)); });
+  });
+  prev.addEventListener('click', function (e) { e.stopPropagation(); show(cur - 1); });
+  next.addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
+  document.getElementById('close').addEventListener('click', function (e) { e.stopPropagation(); close(); });
+  document.getElementById('fs').addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (!document.fullscreenElement) { viewer.requestFullscreen().catch(function () {}); }
+    else if (document.exitFullscreen) { document.exitFullscreen().catch(function () {}); }
+  });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target === vimg) close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!viewer.classList.contains('on')) {
+      if (e.key === 'ArrowRight') { open(1); }
+      return;
+    }
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); show(cur + 1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); show(cur - 1); break;
+      case 'Home': e.preventDefault(); show(1); break;
+      case 'End': e.preventDefault(); show(TOTAL); break;
+      case 'Escape': close(); break;
+      case 'f': case 'F':
+        if (!document.fullscreenElement) { viewer.requestFullscreen().catch(function () {}); }
+        else if (document.exitFullscreen) { document.exitFullscreen().catch(function () {}); }
+        break;
+    }
+  });
+
+  // 触屏左右滑动
+  var x0 = null;
+  viewer.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) { show(cur + (dx < 0 ? 1 : -1)); }
+    x0 = null;
+  });
+
+  // 深链：#p12 直接打开
+  var m = /^#p(\d+)$/.exec(location.hash || '');
+  if (m) open(Number(m[1]));
+})();
+</script>
 </body>
 </html>
