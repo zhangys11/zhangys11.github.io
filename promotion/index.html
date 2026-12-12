@@ -150,6 +150,7 @@ sitemap: false
   var prev = document.getElementById('prev');
   var next = document.getElementById('next');
   var cur = 1;
+  var seq = 0;
 
   function src(n) { return 'img/p' + String(n).padStart(2, '0') + '.jpg'; }
   function cap(n) { var b = document.querySelector('.thumb[data-n="' + n + '"] .cap em'); return b ? b.textContent : ''; }
@@ -161,9 +162,13 @@ sitemap: false
 
   function show(n) {
     cur = Math.min(TOTAL, Math.max(1, n));
+    var my = ++seq;
     spin.hidden = false;
+    spin.textContent = '载入中…';
     vimg.src = src(cur);
     vimg.alt = cap(cur);
+    function ready() { if (my === seq) loaded(); }
+    if (vimg.decode) { vimg.decode().then(ready, ready); }
     count.textContent = cur + ' / ' + TOTAL;
     prev.disabled = cur === 1;
     next.disabled = cur === TOTAL;
@@ -185,8 +190,8 @@ sitemap: false
   }
 
   function loaded() { spin.hidden = true; vfoot.textContent = cap(cur); }
-  vimg.addEventListener('load', loaded);
-  vimg.addEventListener('error', function () { spin.textContent = '这一页加载失败，请重试'; });
+  vimg.addEventListener('load', function () { if (vimg.naturalWidth) loaded(); });
+  vimg.addEventListener('error', function () { spin.hidden = false; spin.textContent = '这一页加载失败，请重试'; });
 
   document.querySelectorAll('.thumb').forEach(function (b) {
     b.addEventListener('click', function () { open(Number(b.dataset.n)); });
